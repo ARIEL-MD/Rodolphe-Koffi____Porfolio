@@ -209,7 +209,7 @@ $('#contact').after(next);document.body.append(back,wipe);
 let cur=null,tm;
 const apply=k=>{cur=k;document.querySelectorAll('[data-pg]').forEach(n=>{n.classList.toggle('cur',n.dataset.pg==k);n.classList.remove('first')});
 const home=k=='accueil';document.body.classList.toggle('home',home);if(!home)$('#'+k).classList.add('first');back.hidden=home;
-const i=P.findIndex(p=>p[0]==k);next.hidden=home;if(!home){const pv=P[i-1],nx=P[i+1];next.innerHTML=(pv?`<a href="#${pv[0]}" class="pv">← Page précédente<b>${pv[1]}</b></a>`:`<a href="#accueil" class="pv">← Retour<b>Accueil</b></a>`)+(nx?`<a href="#${nx[0]}" class="nx">Page suivante →<b>${nx[1]}</b></a>`:`<a href="#accueil" class="nx">Terminé →<b>Accueil</b></a>`)}
+const i=P.findIndex(p=>p[0]==k);next.hidden=home||k=='contact';if(!next.hidden){const pv=P[i-1],nx=P[i+1];next.innerHTML=(pv?`<a href="#${pv[0]}" class="pv">← Page précédente<b>${pv[1]}</b></a>`:`<a href="#accueil" class="pv">← Retour<b>Accueil</b></a>`)+(nx?`<a href="#${nx[0]}" class="nx">Page suivante →<b>${nx[1]}</b></a>`:`<a href="#accueil" class="nx">Terminé →<b>Accueil</b></a>`)}
 document.querySelectorAll('[data-pg].cur').forEach(n=>{n.classList.remove('enter');void n.offsetWidth;n.classList.add('enter')});scrollTo({top:0,behavior:'instant'});dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}))};
 const key=()=>P.some(p=>p[0]==location.hash.slice(1))?location.hash.slice(1):'accueil';
 (()=>{const h=document.querySelector('#avis h2');if(h)h.textContent='Avis et retours de mes clients'})();let quiet=false;const route=()=>{const k=key();if(k==cur)return;if(quiet){quiet=false;return apply(k)}clearTimeout(tm);if(cur!==null&&k!='accueil'&&!still&&!playing)return play(k,null,true);if(cur===null||matchMedia('(prefers-reduced-motion:reduce)').matches)return apply(k);
@@ -387,6 +387,7 @@ body:not(.home) section.cur:first-of-type,body:not(.home) .first{min-height:0!im
 #next .pv{background:#efedff}#next .nx{background:linear-gradient(120deg,#aa97fa,#7febd8);text-align:right}
 #next a:hover,#next a:active{filter:brightness(.95)}
 #fab{transition:opacity .25s}#fab.gone{opacity:0;pointer-events:none}
+.doors nav.tg{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;position:static!important;padding:0!important;border:0!important;box-shadow:none!important;height:auto!important}
 </style>
 <script>
 (()=>{const u=[...document.querySelectorAll('.logos ul.mq')];if(u.length>1){u.slice(1).forEach(x=>{[...x.children].forEach(c=>u[0].append(c));x.remove()})}})();
