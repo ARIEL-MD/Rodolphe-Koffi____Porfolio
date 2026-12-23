@@ -297,7 +297,7 @@ h4{color:var(--acc)}summary{color:var(--acc)}.net{color:#0e1213}.st dt,.bar em,.
 /* espaces vides */
 body:not(.home) section.cur:first-of-type,body:not(.home) .first{min-height:0!important}
 .ist{min-height:0!important}
-#contact{min-height:calc(100svh - 120px)!important}
+
 /* logos : grille propre, sans défilement ni doublons */
 .logos{padding:40px 0 56px!important}.logos h2{margin-bottom:26px}
 .logos ul.mq{display:grid!important;width:auto!important;animation:none!important;transform:none!important;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:22px 12px;margin:0 0 22px!important;padding:0}
@@ -305,6 +305,19 @@ body:not(.home) section.cur:first-of-type,body:not(.home) .first{min-height:0!im
 .logos .mq img{width:72px!important;height:72px!important;margin:0 auto 8px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid #dfe6e5}
 .logos .mq span{display:block}
 @media(min-width:900px){.logos ul.mq{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.logos .mq img{width:84px!important;height:84px!important}}
+/* contact centré */
+#contact{display:flex!important;align-items:center;justify-content:center;min-height:calc(100svh - 70px)!important;padding:96px 0 40px!important}
+#contact .w{width:100%;max-width:780px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#contact h2{max-width:none;font-size:clamp(2rem,7vw,3.6rem);margin-bottom:12px}
+#contact .w>p{max-width:520px;margin:0 auto 22px;font-size:1.05rem}
+#contact .need{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 26px}
+#contact #send{margin:0 auto}
+#contact .co{display:grid;grid-template-columns:1fr;gap:12px;width:100%;margin:34px 0 0}
+#contact .co>div{background:#ffffff80;border-radius:18px;padding:16px 14px;text-align:center;display:flex;flex-direction:column;gap:4px}
+#contact .co b{font-size:.85rem;color:#3d2fa3}
+#contact .co a{overflow-wrap:anywhere;font-size:1.02rem;color:#0e1213}
+#contact footer{margin-top:30px;text-align:center;font-size:.85rem;color:#2a3637}
+@media(min-width:700px){#contact .co{grid-template-columns:1fr 1fr 1.5fr}#contact .co a{font-size:.92rem;white-space:nowrap}}
 /* qui suis-je */
 #apropos .about{grid-template-columns:1fr;gap:26px;justify-items:center}
 #apropos .about>img{max-width:260px;border-radius:999px 999px 24px 24px}
