@@ -183,9 +183,9 @@ const sc=()=>{const h=document.documentElement;$('#prog').style.width=scrollY/(h
 #back{position:fixed;left:14px;top:14px;z-index:18;background:#fff;color:#0e1213;border-radius:99px;padding:11px 20px;font-weight:700;text-decoration:none;box-shadow:0 8px 28px #0008}#back[hidden]{display:none}
 body:not(.home) section.cur:first-of-type,body:not(.home) .first{padding-top:96px!important;min-height:100vh}
 #next{display:block;text-align:center;text-decoration:none;padding:44px 20px 110px;background:linear-gradient(120deg,#aa97fa,#7febd8);color:#0e1213}#next b{display:block;font:800 clamp(2rem,7vw,4rem)/1.2 'Bricolage Grotesque',sans-serif}#next[hidden]{display:none}
-#wipe{position:fixed;inset:0;z-index:40;background:linear-gradient(140deg,#f2a9e4,#aa97fa,#7febd8);display:grid;place-items:center;color:#0e1213;font:800 clamp(2.2rem,9vw,5rem)/1.1 'Bricolage Grotesque',sans-serif;text-align:center;transform:translateY(101%);visibility:hidden}#wipe.go{visibility:visible;animation:wipe 1s cubic-bezier(.7,0,.2,1) both}@keyframes wipe{0%{transform:translateY(101%)}40%,58%{transform:none}100%{transform:translateY(-101%)}}
+#wipe{position:fixed;inset:0;z-index:40;background:linear-gradient(140deg,#f2a9e4,#aa97fa,#7febd8);display:grid;place-items:center;color:#0e1213;font:800 clamp(2.2rem,9vw,5rem)/1.1 'Bricolage Grotesque',sans-serif;text-align:center;transform:translateY(101%);visibility:hidden}#wipe.go{visibility:visible;animation:wipe .55s cubic-bezier(.7,0,.2,1) both}@keyframes wipe{0%{transform:translateY(101%)}40%,58%{transform:none}100%{transform:translateY(-101%)}}
 
-.cur.enter .w>*{animation:pin .8s cubic-bezier(.2,1,.3,1) both}.cur.enter .w>*:nth-child(2){animation-delay:.1s}.cur.enter .w>*:nth-child(3){animation-delay:.2s}.cur.enter .w>*:nth-child(n+4){animation-delay:.3s}@keyframes pin{from{opacity:0;transform:translateY(46px)}}
+.cur.enter .w>*{animation:pin .45s cubic-bezier(.2,1,.3,1) both}.cur.enter .w>*:nth-child(2){animation-delay:.05s}.cur.enter .w>*:nth-child(3){animation-delay:.1s}.cur.enter .w>*:nth-child(n+4){animation-delay:.15s}@keyframes pin{from{opacity:0;transform:translateY(46px)}}
 .fly{position:fixed;z-index:45;overflow:hidden;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:18px;color:#fff;pointer-events:none}.fly:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,#000c)}.fly b{position:relative;z-index:1;font:800 1.5rem/1.1 'Bricolage Grotesque',sans-serif;transition:font-size .6s cubic-bezier(.7,0,.2,1)}.fly.big{align-items:center;justify-content:center}.fly.big b{font-size:clamp(2.6rem,10vw,7rem)}
 .dr:hover b{translate:6px 0}.dr b{transition:translate .3s}
 </style>
@@ -213,12 +213,12 @@ const i=P.findIndex(p=>p[0]==k);next.hidden=home;if(!home){const pv=P[i-1],nx=P[
 document.querySelectorAll('[data-pg].cur').forEach(n=>{n.classList.remove('enter');void n.offsetWidth;n.classList.add('enter')});scrollTo({top:0,behavior:'instant'});dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}))};
 const key=()=>P.some(p=>p[0]==location.hash.slice(1))?location.hash.slice(1):'accueil';
 (()=>{const h=document.querySelector('#avis h2');if(h)h.textContent='Avis et retours de mes clients'})();let quiet=false;const route=()=>{const k=key();if(k==cur)return;if(quiet){quiet=false;return apply(k)}clearTimeout(tm);if(cur!==null&&k!='accueil'&&!still&&!playing)return play(k,null,true);if(cur===null||matchMedia('(prefers-reduced-motion:reduce)').matches)return apply(k);
-wipe.textContent=(P.find(p=>p[0]==k)||[0,'Accueil'])[1];wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');tm=setTimeout(()=>apply(k),430)};
+wipe.textContent=(P.find(p=>p[0]==k)||[0,'Accueil'])[1];wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');tm=setTimeout(()=>apply(k),240)};
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let playing=false;
 const COL=['#aa97fa','#7febd8','#f2a9e4','#ffd166'];const NAME=Object.fromEntries(P.map(p=>[p[0],p[1]]));
 function mk(css,html=''){const e=document.createElement('div');e.style.cssText='position:fixed;z-index:45;pointer-events:none;'+css;e.innerHTML=html;document.body.append(e);return e}
-const A=(e,kf,o)=>e.animate(kf,{fill:'forwards',easing:'cubic-bezier(.7,0,.2,1)',...o});
+const A=(e,kf,o)=>e.animate(kf,{fill:'forwards',easing:'cubic-bezier(.7,0,.2,1)',...o,duration:o.duration*.5,delay:(o.delay||0)*.5});
 const lbl=(k,c)=>mk(`inset:0;display:grid;place-items:center;font:800 clamp(2.6rem,10vw,7rem)/1 'Bricolage Grotesque',sans-serif;color:${c||'#fff'};text-align:center;opacity:0;z-index:46`,NAME[k]);
 const bgi=i=>`background:#0e1213 url("${i}") center/cover`;
 const FX={
@@ -238,7 +238,7 @@ contact(k){const e=mk('inset:0;background:linear-gradient(135deg,#f2a9e4,#aa97fa
 return{els:[e,L],cover:[A(e,{clipPath:['polygon(0 0,0 0,0 100%,0 100%)','polygon(0 0,135% 0,100% 100%,0 100%)']},{duration:800}),A(L,{opacity:[0,1]},{duration:400,delay:450})],uncover:()=>[A(e,{clipPath:['polygon(0 0,135% 0,100% 100%,0 100%)','polygon(135% 0,135% 0,100% 100%,100% 100%)']},{duration:800}),A(L,{opacity:[1,0]},{duration:250})]}}
 };
 function play(k,o,viaRoute){if(playing)return;playing=true;const C=document.querySelector('.tl[href="#'+k+'"]'),img=(C&&C.querySelector('img')||{}).src||'';o=o||{x:innerWidth/2-90,y:innerHeight/2-90,w:180,h:180};const f=FX[k](k,o,img),all=a=>Promise.all(a.map(x=>x.finished));
-all(f.cover).then(()=>{if(viaRoute)apply(k);else{quiet=true;location.hash=k}return new Promise(r=>setTimeout(r,140))}).then(()=>all(f.uncover())).then(()=>{f.els.forEach(e=>e.remove());playing=false}).catch(()=>{f.els.forEach(e=>e.remove());playing=false})}
+all(f.cover).then(()=>{if(viaRoute)apply(k);else{quiet=true;location.hash=k}return new Promise(r=>setTimeout(r,40))}).then(()=>all(f.uncover())).then(()=>{f.els.forEach(e=>e.remove());playing=false}).catch(()=>{f.els.forEach(e=>e.remove());playing=false})}
 document.addEventListener('click',e=>{const d=e.target.closest('.tl');if(!d||still||e.metaKey||e.ctrlKey)return;e.preventDefault();const r=(d.querySelector('img')||d).getBoundingClientRect();play(d.getAttribute('href').slice(1),{x:r.left,y:r.top,w:r.width,h:r.height})},true);
 addEventListener('hashchange',route);route();
 })();
