@@ -348,7 +348,7 @@ body:not(.home) section.cur:first-of-type,body:not(.home) .first{min-height:0!im
 @media(min-width:900px){#apropos .about h2{text-align:left}}
 /* contact centré */
 #contact:not(.cur){display:none!important}
-#contact.cur{display:flex!important;align-items:center;justify-content:center;min-height:calc(100svh - 70px)!important;padding:96px 0 40px!important}
+#contact.cur{display:flex!important;align-items:center;justify-content:center;min-height:100vh!important;min-height:100dvh!important;padding:96px 0 40px!important}
 #contact .w{width:100%;max-width:780px;display:flex;flex-direction:column;align-items:center;text-align:center}
 #contact h2{max-width:none;font-size:clamp(2rem,7vw,3.6rem);margin-bottom:12px}
 #contact .w>p{max-width:520px;margin:0 auto 22px;font-size:1.05rem}
@@ -388,6 +388,7 @@ body:not(.home) section.cur:first-of-type,body:not(.home) .first{min-height:0!im
 #next a:hover,#next a:active{filter:brightness(.95)}
 #fab{transition:opacity .25s}#fab.gone{opacity:0;pointer-events:none}
 .doors nav.tg{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;position:static!important;padding:0!important;border:0!important;box-shadow:none!important;height:auto!important}
+html:has(#contact.cur),body:has(#contact.cur){background:#86e3d6!important}
 </style>
 <script>
 (()=>{const u=[...document.querySelectorAll('.logos ul.mq')];if(u.length>1){u.slice(1).forEach(x=>{[...x.children].forEach(c=>u[0].append(c));x.remove()})}})();
